@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reconoce el sonido · MenteActiva</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/games.css" />
+  </head>
+  <body class="page-game">
+    <header class="topbar">
+      <div class="topbar__row">
+        <a class="btn" href="index.html"><span aria-hidden="true">←</span> Volver al menú</a
+        ><span class="brand">MenteActiva</span>
+        <div class="topbar__tools">
+          <button class="btn" type="button" data-open="dlg-help">
+            <span class="qm" aria-hidden="true">?</span> Ayuda
+          </button>
+          <button class="btn" type="button" id="sound-btn" aria-pressed="false">
+            <span aria-hidden="true" data-sound-icon>🔇</span>
+            <span data-sound-label>Sonido: Desactivado</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="pagehead">
+        <div>
+          <h1>Reconoce el sonido</h1>
+          <p class="sub">Elija un nivel · Todos están disponibles</p>
+        </div>
+        <button class="btn" type="button" id="repeat">↻ Repetir instrucciones</button>
+      </div>
+      <section class="intro card">
+        <p class="muted"><strong data-intro-label>Presentación · Sonido desactivado: léala aquí</strong></p>
+        <p id="instr-text">
+          Bienvenido a «Reconoce el sonido». Ayuda a ejercitar la memoria auditiva, reconocer sonidos y
+          relacionarlos con canciones y artistas.
+        </p>
+      </section>
+      <button class="btn btn--primary" type="button" data-open="dlg-info">ⓘ ¿Qué ejercita este juego?</button>
+      <div class="levels">
+        <article class="level" style="--accent: var(--g1)">
+          <div class="level__band">
+            <div>
+              <h3>Nivel 1</h3>
+              <p>Fácil</p>
+            </div>
+            <span class="dots" aria-label="Dificultad 1 de 3"
+              ><i class="on"></i><i class=""></i><i class=""></i
+            ></span>
+          </div>
+          <div class="level__body">
+            <p class="level__name">Reconoce el género musical</p>
+            <p class="muted">Pasillo · Salsa · Sanjuanito</p>
+            <a class="btn btn--primary btn--block" href="reconoce-sonido-n1.html">Elegir nivel 1 →</a>
+          </div>
+        </article>
+        <article class="level" style="--accent: var(--g1)">
+          <div class="level__band">
+            <div>
+              <h3>Nivel 2</h3>
+              <p>Media</p>
+            </div>
+            <span class="dots" aria-label="Dificultad 2 de 3"
+              ><i class="on"></i><i class="on"></i><i class=""></i
+            ></span>
+          </div>
+          <div class="level__body">
+            <p class="level__name">Reconoce el nombre de la canción</p>
+            <p class="muted">El aguacate · Nuestro juramento · Sombras</p>
+            <a class="btn btn--primary btn--block" href="reconoce-sonido-n2.html">Elegir nivel 2 →</a>
+          </div>
+        </article>
+        <article class="level" style="--accent: var(--g1)">
+          <div class="level__band">
+            <div>
+              <h3>Nivel 3</h3>
+              <p>Avanzada</p>
+            </div>
+            <span class="dots" aria-label="Dificultad 3 de 3"
+              ><i class="on"></i><i class="on"></i><i class="on"></i
+            ></span>
+          </div>
+          <div class="level__body">
+            <p class="level__name">Reconoce al artista</p>
+            <p class="muted">Tres artistas con su foto</p>
+            <a class="btn btn--primary btn--block" href="reconoce-sonido-n3.html">Elegir nivel 3 →</a>
+          </div>
+        </article>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite">
+        Puede elegir cualquier nivel y cambiarlo cuando quiera. Sin tiempo y sin puntajes.
+      </div>
+    </main>
+    <dialog id="dlg-info" class="dlg" style="--accent: var(--g1)" aria-labelledby="dlg-info-t">
+      <div class="dlg__head">
+        <h2 id="dlg-info-t">¿Qué ejercita este juego?</h2>
+        <button class="btn btn--icon" type="button" data-close aria-label="Cerrar">✕</button>
+      </div>
+      <div class="dlg__body">
+        <p>
+          Ayuda a ejercitar la memoria auditiva, reconocer sonidos y relacionarlos con canciones y artistas.
+        </p>
+        <ul class="tags">
+          <li>Memoria auditiva</li>
+          <li>Atención</li>
+          <li>Reconocer sonidos</li>
+          <li>Asociar</li>
+        </ul>
+      </div>
+      <div class="dlg__foot">
+        <button class="btn" type="button" data-speak-dlg>🔊 Leer en voz alta</button
+        ><button class="btn btn--primary" type="button" data-close>✕ Cerrar (Esc)</button>
+      </div>
+    </dialog>
+    <dialog id="dlg-help" class="dlg" style="--accent: var(--g1)" aria-labelledby="dlg-help-t">
+      <div class="dlg__head">
+        <h2 id="dlg-help-t">Ayuda · Reconoce el sonido</h2>
+        <button class="btn btn--icon" type="button" data-close aria-label="Cerrar">✕</button>
+      </div>
+      <div class="dlg__body">
+        <p class="pill">Objetivo: memoria auditiva</p>
+        <p>
+          Pulse «Escuchar fragmento», escuche con atención y elija el género, la canción o el artista, según
+          el nivel. Puede escuchar las veces que quiera.
+        </p>
+        <p class="muted">
+          <strong>Cómo empezar</strong><br />Elija un nivel para comenzar. Todos están disponibles y puede
+          cambiarlo cuando quiera.
+        </p>
+      </div>
+      <div class="dlg__foot">
+        <button class="btn" type="button" data-speak-dlg>🔊 Leer en voz alta</button
+        ><button class="btn btn--primary" type="button" data-close>✕ Cerrar (Esc)</button>
+      </div>
+    </dialog>
+    <script src="js/app.js"></script>
+    <script src="js/games.js"></script>
+  </body>
+</html>

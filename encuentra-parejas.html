@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Encuentra las parejas · MenteActiva</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/games.css" />
+  </head>
+  <body class="page-game">
+    <header class="topbar">
+      <div class="topbar__row">
+        <a class="btn" href="index.html"><span aria-hidden="true">←</span> Volver al menú</a
+        ><span class="brand">MenteActiva</span>
+        <div class="topbar__tools">
+          <button class="btn" type="button" data-open="dlg-help">
+            <span class="qm" aria-hidden="true">?</span> Ayuda
+          </button>
+          <button class="btn" type="button" id="sound-btn" aria-pressed="false">
+            <span aria-hidden="true" data-sound-icon>🔇</span>
+            <span data-sound-label>Sonido: Desactivado</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="pagehead">
+        <div>
+          <h1>Encuentra las parejas</h1>
+          <p class="sub">Elija un nivel · Todos están disponibles</p>
+        </div>
+        <button class="btn" type="button" id="repeat">↻ Repetir instrucciones</button>
+      </div>
+      <section class="intro card">
+        <p class="muted"><strong data-intro-label>Presentación · Sonido desactivado: léala aquí</strong></p>
+        <p id="instr-text">
+          Bienvenido a «Encuentra las parejas». Ayuda a ejercitar la memoria visual, la concentración y la
+          capacidad de recordar imágenes.
+        </p>
+      </section>
+      <button class="btn btn--primary" type="button" data-open="dlg-info">ⓘ ¿Qué ejercita este juego?</button>
+      <div class="levels">
+        <article class="level" style="--accent: var(--g2)">
+          <div class="level__band">
+            <div>
+              <h3>Nivel 1</h3>
+              <p>Fácil</p>
+            </div>
+            <span class="dots" aria-label="Dificultad 1 de 3"
+              ><i class="on"></i><i class=""></i><i class=""></i
+            ></span>
+          </div>
+          <div class="level__body">
+            <p class="level__name">Encuentra 2 parejas</p>
+            <p class="muted">4 tarjetas · frutas</p>
+            <a class="btn btn--primary btn--block" href="encuentra-parejas-n1.html">Elegir nivel 1 →</a>
+          </div>
+        </article>
+        <article class="level" style="--accent: var(--g2)">
+          <div class="level__band">
+            <div>
+              <h3>Nivel 2</h3>
+              <p>Media</p>
+            </div>
+            <span class="dots" aria-label="Dificultad 2 de 3"
+              ><i class="on"></i><i class="on"></i><i class=""></i
+            ></span>
+          </div>
+          <div class="level__body">
+            <p class="level__name">Encuentra 3 parejas</p>
+            <p class="muted">6 tarjetas · objetos y animales</p>
+            <a class="btn btn--primary btn--block" href="encuentra-parejas-n2.html">Elegir nivel 2 →</a>
+          </div>
+        </article>
+        <article class="level" style="--accent: var(--g2)">
+          <div class="level__band">
+            <div>
+              <h3>Nivel 3</h3>
+              <p>Avanzada</p>
+            </div>
+            <span class="dots" aria-label="Dificultad 3 de 3"
+              ><i class="on"></i><i class="on"></i><i class="on"></i
+            ></span>
+          </div>
+          <div class="level__body">
+            <p class="level__name">Encuentra 4 parejas</p>
+            <p class="muted">8 tarjetas · variadas</p>
+            <a class="btn btn--primary btn--block" href="encuentra-parejas-n3.html">Elegir nivel 3 →</a>
+          </div>
+        </article>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite">
+        Puede elegir cualquier nivel y cambiarlo cuando quiera. Sin tiempo y sin puntajes.
+      </div>
+    </main>
+    <dialog id="dlg-info" class="dlg" style="--accent: var(--g2)" aria-labelledby="dlg-info-t">
+      <div class="dlg__head">
+        <h2 id="dlg-info-t">¿Qué ejercita este juego?</h2>
+        <button class="btn btn--icon" type="button" data-close aria-label="Cerrar">✕</button>
+      </div>
+      <div class="dlg__body">
+        <p>Ayuda a ejercitar la memoria visual, la concentración y la capacidad de recordar imágenes.</p>
+        <ul class="tags">
+          <li>Memoria visual</li>
+          <li>Concentración</li>
+          <li>Recordar imágenes</li>
+        </ul>
+      </div>
+      <div class="dlg__foot">
+        <button class="btn" type="button" data-speak-dlg>🔊 Leer en voz alta</button
+        ><button class="btn btn--primary" type="button" data-close>✕ Cerrar (Esc)</button>
+      </div>
+    </dialog>
+    <dialog id="dlg-help" class="dlg" style="--accent: var(--g2)" aria-labelledby="dlg-help-t">
+      <div class="dlg__head">
+        <h2 id="dlg-help-t">Ayuda · Encuentra las parejas</h2>
+        <button class="btn btn--icon" type="button" data-close aria-label="Cerrar">✕</button>
+      </div>
+      <div class="dlg__body">
+        <p class="pill">Objetivo: memoria visual</p>
+        <p>
+          Descubra dos tarjetas por turno y recuerde dónde está cada imagen para encontrar las parejas
+          iguales.
+        </p>
+        <p class="muted">
+          <strong>Cómo empezar</strong><br />Elija un nivel para comenzar. Todos están disponibles y puede
+          cambiarlo cuando quiera.
+        </p>
+      </div>
+      <div class="dlg__foot">
+        <button class="btn" type="button" data-speak-dlg>🔊 Leer en voz alta</button
+        ><button class="btn btn--primary" type="button" data-close>✕ Cerrar (Esc)</button>
+      </div>
+    </dialog>
+    <script src="js/app.js"></script>
+    <script src="js/games.js"></script>
+  </body>
+</html>

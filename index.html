@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Menú principal · MenteActiva</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/games.css" />
+  </head>
+  <body class="page-home">
+    <header class="topbar">
+      <div class="topbar__row">
+        <span class="brand"><img class="brand__logo" src="img/logo.png" alt="" /> MenteActiva</span>
+        <div class="topbar__tools">
+          <a class="btn" href="#video"><span class="qm" aria-hidden="true">?</span> Ayuda</a>
+          <button class="btn" type="button" id="sound-btn" aria-pressed="false">
+            <span aria-hidden="true" data-sound-icon>🔇</span>
+            <span data-sound-label>Sonido: Desactivado</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <h1>Bienvenido a MenteActiva</h1>
+        <p class="lead">Cuatro juegos para ejercitar la mente, a su ritmo. Elija uno para comenzar.</p>
+      </section>
+      <h2>Elija un juego</h2>
+      <div class="gamegrid">
+        <article class="gamecard" style="--accent: var(--g1)">
+          <div class="gamecard__art" aria-hidden="true"><img src="img/1_audifonos.png" alt="" /></div>
+          <p class="muted small">Juego 1</p>
+          <h3>Reconoce el sonido</h3>
+          <p class="muted">Memoria auditiva</p>
+          <a class="btn btn--primary btn--block" href="reconoce-sonido.html">▶ Jugar</a>
+        </article>
+        <article class="gamecard" style="--accent: var(--g2)">
+          <div class="gamecard__art" aria-hidden="true"><img src="img/2_cartas.png" alt="" /></div>
+          <p class="muted small">Juego 2</p>
+          <h3>Encuentra las parejas</h3>
+          <p class="muted">Memoria visual</p>
+          <a class="btn btn--primary btn--block" href="encuentra-parejas.html">▶ Jugar</a>
+        </article>
+        <article class="gamecard" style="--accent: var(--g3)">
+          <div class="gamecard__art" aria-hidden="true"><img src="img/3_cajas.png" alt="" /></div>
+          <p class="muted small">Juego 3</p>
+          <h3>Clasifica los objetos</h3>
+          <p class="muted">Razonamiento lógico</p>
+          <a class="btn btn--primary btn--block" href="clasifica-objetos.html">▶ Jugar</a>
+        </article>
+        <article class="gamecard" style="--accent: var(--g4)">
+          <div class="gamecard__art" aria-hidden="true"><img src="img/4_patrones.png" alt="" /></div>
+          <p class="muted small">Juego 4</p>
+          <h3>Completa la secuencia</h3>
+          <p class="muted">Reconocimiento de patrones</p>
+          <a class="btn btn--primary btn--block" href="completa-secuencia.html">▶ Jugar</a>
+        </article>
+      </div>
+      <section id="video" class="video">
+        <h2>▶ Video tutorial: cómo jugar</h2>
+        <div class="video__grid">
+          <div>
+            <div class="player" role="group" aria-label="Reproductor de video (maqueta)">
+              <button class="player__play" type="button" id="video-play" aria-label="Reproducir video">
+                ▶
+              </button>
+              <p class="player__sub" id="video-sub">Hola, bienvenido a MenteActiva.</p>
+              <div class="player__bar"><span></span></div>
+            </div>
+            <div class="row">
+              <button class="btn btn--primary" type="button" id="video-btn">▶ Reproducir</button>
+              <button class="btn" type="button" id="cc-btn" aria-pressed="true">CC Subtítulos: Sí</button>
+            </div>
+          </div>
+          <details class="card transcript" open>
+            <summary>Transcripción</summary>
+            <p>
+              Bienvenido a MenteActiva. Para empezar, toque la tarjeta de un juego. Luego elija el nivel que
+              prefiera. Si necesita ayuda, toque el botón «Ayuda». Con el botón «Sonido» puede activar la voz.
+            </p>
+          </details>
+        </div>
+      </section>
+      <p class="muted small footnote">
+        MenteActiva es una actividad recreativa y no sustituye una evaluación profesional. No pide registro ni
+        guarda datos personales.
+      </p>
+    </main>
+    <script src="js/app.js"></script>
+  </body>
+</html>

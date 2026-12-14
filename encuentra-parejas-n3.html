@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Encuentra las parejas · Nivel 3 · MenteActiva</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/games.css" />
+  </head>
+  <body class="page-game page-level">
+    <header class="topbar">
+      <div class="topbar__row">
+        <a class="btn" href="index.html"><span aria-hidden="true">←</span> Volver al menú</a
+        ><span class="brand">MenteActiva</span>
+        <div class="topbar__tools">
+          <button class="btn" type="button" data-open="dlg-help">
+            <span class="qm" aria-hidden="true">?</span> Ayuda
+          </button>
+          <button class="btn" type="button" id="sound-btn" aria-pressed="false">
+            <span aria-hidden="true" data-sound-icon>🔇</span>
+            <span data-sound-label>Sonido: Desactivado</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" data-hint="Fíjese en la tarjeta que ya descubrió y busque su pareja.">
+      <div class="pagehead">
+        <div>
+          <h1>Encuentra las parejas</h1>
+          <p class="sub">Nivel 3 · Avanzada · Encuentra 4 parejas</p>
+        </div>
+        <button class="btn" type="button" id="repeat">↻ Repetir instrucciones</button>
+      </div>
+      <section class="instr" style="--accent: var(--g2)">
+        <span class="ii" aria-hidden="true">ⓘ</span>
+        <p id="instr-text">
+          Toque una tarjeta para descubrirla. Luego descubra otra y busque la pareja igual.
+        </p>
+      </section>
+      <div data-game="memory" data-pairs="4">
+        <p class="pill">Parejas encontradas: <span id="progress-n">0</span> de 4</p>
+        <div class="memgrid cols-4">
+          <button class="mem" type="button" data-sym="🍎" aria-label="Tarjeta 1, boca abajo">
+            <span class="mem__back">?<small>Tarjeta 1</small></span
+            ><span class="mem__front"></span></button
+          ><button class="mem" type="button" data-sym="☕" aria-label="Tarjeta 2, boca abajo">
+            <span class="mem__back">?<small>Tarjeta 2</small></span
+            ><span class="mem__front"></span></button
+          ><button class="mem" type="button" data-sym="🐶" aria-label="Tarjeta 3, boca abajo">
+            <span class="mem__back">?<small>Tarjeta 3</small></span
+            ><span class="mem__front"></span></button
+          ><button class="mem" type="button" data-sym="🍊" aria-label="Tarjeta 4, boca abajo">
+            <span class="mem__back">?<small>Tarjeta 4</small></span
+            ><span class="mem__front"></span></button
+          ><button class="mem" type="button" data-sym="🍎" aria-label="Tarjeta 5, boca abajo">
+            <span class="mem__back">?<small>Tarjeta 5</small></span
+            ><span class="mem__front"></span></button
+          ><button class="mem" type="button" data-sym="☕" aria-label="Tarjeta 6, boca abajo">
+            <span class="mem__back">?<small>Tarjeta 6</small></span
+            ><span class="mem__front"></span></button
+          ><button class="mem" type="button" data-sym="🐶" aria-label="Tarjeta 7, boca abajo">
+            <span class="mem__back">?<small>Tarjeta 7</small></span
+            ><span class="mem__front"></span></button
+          ><button class="mem" type="button" data-sym="🍊" aria-label="Tarjeta 8, boca abajo">
+            <span class="mem__back">?<small>Tarjeta 8</small></span
+            ><span class="mem__front"></span>
+          </button>
+        </div>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite">
+        Mensajes: aquí verá si acertó y cómo seguir. No hay tiempo límite.
+      </div>
+      <div class="actions">
+        <button class="btn" type="button" id="hint">💡 Pista</button
+        ><a class="btn" href="encuentra-parejas.html">← Elegir otro nivel</a
+        ><span class="kbd">Teclado: Tab avanza · Enter selecciona · Esc cancela</span>
+      </div>
+    </main>
+    <dialog id="dlg-help" class="dlg" style="--accent: var(--g2)" aria-labelledby="dlg-help-t">
+      <div class="dlg__head">
+        <h2 id="dlg-help-t">Ayuda · Encuentra las parejas</h2>
+        <button class="btn btn--icon" type="button" data-close aria-label="Cerrar">✕</button>
+      </div>
+      <div class="dlg__body">
+        <p class="pill">Objetivo: memoria visual</p>
+        <p>
+          Descubra dos tarjetas por turno y recuerde dónde está cada imagen para encontrar las parejas
+          iguales.
+        </p>
+        <p class="muted">
+          <strong>En este nivel (Nivel 3)</strong><br />Toque una tarjeta para descubrirla. Luego descubra
+          otra y busque la pareja igual.
+        </p>
+      </div>
+      <div class="dlg__foot">
+        <button class="btn" type="button" data-speak-dlg>🔊 Leer en voz alta</button
+        ><button class="btn btn--primary" type="button" data-close>✕ Cerrar (Esc)</button>
+      </div>
+    </dialog>
+    <dialog id="dlg-done" class="dlg" style="--accent: var(--g2)" aria-labelledby="dlg-done-t">
+      <div class="dlg__head">
+        <h2 id="dlg-done-t">Nivel completado</h2>
+        <button class="btn btn--icon" type="button" data-close aria-label="Cerrar">✕</button>
+      </div>
+      <div class="dlg__body">
+        <div class="done-ico" aria-hidden="true">✓</div>
+        <p class="center big"><strong>¡Muy bien! Terminó el nivel 3</strong></p>
+        <p class="center muted">Sin puntajes ni tiempos: usted juega a su ritmo.</p>
+      </div>
+      <div class="dlg__foot">
+        <a class="btn" href="encuentra-parejas-n3.html">↻ Repetir nivel</a
+        ><a class="btn" href="encuentra-parejas.html">← Elegir otro nivel</a
+        ><a class="btn" href="index.html">← Volver al menú</a>
+      </div>
+    </dialog>
+    <script src="js/app.js"></script>
+    <script src="js/games.js"></script>
+  </body>
+</html>

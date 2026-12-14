@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reconoce el sonido · Nivel 1 · MenteActiva</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/games.css" />
+  </head>
+  <body class="page-game page-level">
+    <header class="topbar">
+      <div class="topbar__row">
+        <a class="btn" href="index.html"><span aria-hidden="true">←</span> Volver al menú</a
+        ><span class="brand">MenteActiva</span>
+        <div class="topbar__tools">
+          <button class="btn" type="button" data-open="dlg-help">
+            <span class="qm" aria-hidden="true">?</span> Ayuda
+          </button>
+          <button class="btn" type="button" id="sound-btn" aria-pressed="false">
+            <span aria-hidden="true" data-sound-icon>🔇</span>
+            <span data-sound-label>Sonido: Desactivado</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" data-hint="Escuche con calma otra vez. Fíjese en el ritmo y en los instrumentos.">
+      <div class="pagehead">
+        <div>
+          <h1>Reconoce el sonido</h1>
+          <p class="sub">Nivel 1 · Fácil · Reconoce el género musical</p>
+        </div>
+        <button class="btn" type="button" id="repeat">↻ Repetir instrucciones</button>
+      </div>
+      <section class="instr" style="--accent: var(--g1)">
+        <span class="ii" aria-hidden="true">ⓘ</span>
+        <p id="instr-text">
+          Escuche el fragmento. Arrastre el sonido al género que corresponde, o toque el género.
+        </p>
+      </section>
+      <div class="g1" data-game="choice" data-level="1">
+        <div class="card player-card">
+          <div class="between">
+            <strong>Fragmento <span id="progress-n">1</span> de <span id="total-n"></span></strong>
+          </div>
+          <button class="btn btn--primary btn--xl" type="button" id="play-frag">▶ Escuchar fragmento</button>
+          <div class="wave" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span
+            ><span></span><span></span><span></span><span></span><span></span><span></span><span></span
+            ><span></span><span></span><span></span><span></span><span></span><span></span><span></span
+            ><span></span>
+          </div>
+          <div class="dragchip" draggable="true" id="dragchip">♫ Arrastre este sonido</div>
+        </div>
+        <div class="options"></div>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite">
+        Mensajes: aquí verá si acertó y cómo seguir. No hay tiempo límite.
+      </div>
+      <div class="actions">
+        <button class="btn" type="button" id="hint">💡 Pista</button
+        ><a class="btn" href="reconoce-sonido.html">← Elegir otro nivel</a
+        ><span class="kbd">Teclado: Tab avanza · Enter selecciona · Esc cancela</span>
+      </div>
+    </main>
+    <dialog id="dlg-help" class="dlg" style="--accent: var(--g1)" aria-labelledby="dlg-help-t">
+      <div class="dlg__head">
+        <h2 id="dlg-help-t">Ayuda · Reconoce el sonido</h2>
+        <button class="btn btn--icon" type="button" data-close aria-label="Cerrar">✕</button>
+      </div>
+      <div class="dlg__body">
+        <p class="pill">Objetivo: memoria auditiva</p>
+        <p>
+          Pulse «Escuchar fragmento», escuche con atención y elija el género, la canción o el artista, según
+          el nivel. Puede escuchar las veces que quiera.
+        </p>
+        <p class="muted">
+          <strong>En este nivel (Nivel 1)</strong><br />Escuche el fragmento. Arrastre el sonido al género que
+          corresponde, o toque el género.
+        </p>
+      </div>
+      <div class="dlg__foot">
+        <button class="btn" type="button" data-speak-dlg>🔊 Leer en voz alta</button
+        ><button class="btn btn--primary" type="button" data-close>✕ Cerrar (Esc)</button>
+      </div>
+    </dialog>
+    <dialog id="dlg-done" class="dlg" style="--accent: var(--g1)" aria-labelledby="dlg-done-t">
+      <div class="dlg__head">
+        <h2 id="dlg-done-t">Nivel completado</h2>
+        <button class="btn btn--icon" type="button" data-close aria-label="Cerrar">✕</button>
+      </div>
+      <div class="dlg__body">
+        <div class="done-ico" aria-hidden="true">✓</div>
+        <p class="center big"><strong>¡Muy bien! Terminó el nivel 1</strong></p>
+        <p class="center muted">Sin puntajes ni tiempos: usted juega a su ritmo.</p>
+      </div>
+      <div class="dlg__foot">
+        <a class="btn" href="reconoce-sonido-n1.html">↻ Repetir nivel</a
+        ><a class="btn btn--primary" href="reconoce-sonido-n2.html">→ Siguiente nivel</a
+        ><a class="btn" href="reconoce-sonido.html">← Elegir otro nivel</a
+        ><a class="btn" href="index.html">← Volver al menú</a>
+      </div>
+    </dialog>
+    <script src="js/app.js"></script>
+    <script src="js/comun.js"></script>
+    <script src="js/reconoce-sonido.js"></script>
+  </body>
+</html>

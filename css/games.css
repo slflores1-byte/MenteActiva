@@ -1,0 +1,388 @@
+/*Estilos de los 4 juegos*/
+.opt {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  padding: 14px;
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  min-height: 84px;
+}
+.opt strong {
+  font-size: 1.2rem;
+}
+.opt:hover {
+  background: #f6f1e2;
+}
+.opt.is-ok {
+  background: var(--ok);
+  color: var(--on);
+}
+.opt.is-bad {
+  background: var(--warn);
+  color: var(--on);
+}
+.opt--drop {
+  border-style: dashed;
+  border-width: 2px;
+  min-height: 110px;
+}
+.opt--drop.is-over {
+  background: #eae4f9;
+}
+
+/* Juego 1 · Reconoce el sonido */
+.g1 {
+  display: grid;
+  gap: 14px;
+}
+.options {
+  display: grid;
+  gap: 12px;
+}
+.player-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-top: 10px solid var(--g1);
+}
+.wave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 48px;
+}
+.wave span {
+  width: 7px;
+  border-radius: 3px;
+  background: var(--g1);
+  height: 14px;
+}
+.wave span:nth-child(3n) {
+  height: 38px;
+}
+.wave span:nth-child(3n + 1) {
+  height: 24px;
+}
+.wave span:nth-child(5n) {
+  height: 44px;
+}
+.wave.playing span {
+  animation: pulse 0.8s ease-in-out infinite alternate;
+}
+.wave.playing span:nth-child(even) {
+  animation-delay: 0.25s;
+}
+@keyframes pulse {
+  to {
+    transform: scaleY(0.4);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wave.playing span {
+    animation: none;
+  }
+}
+.dragchip {
+  background: var(--g1);
+  color: var(--on);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+  font-weight: 700;
+  cursor: grab;
+}
+.ico {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--g1);
+  border: 2px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  color: var(--on);
+}
+.avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #ebe5d5;
+  border: 2px solid var(--line);
+  position: relative;
+  overflow: hidden;
+}
+.avatar::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  width: 30px;
+  height: 30px;
+  margin-left: -15px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--line);
+}
+.avatar::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -12px;
+  width: 60px;
+  height: 40px;
+  margin-left: -30px;
+  border-radius: 30px 30px 0 0;
+  background: #fff;
+  border: 2px solid var(--line);
+}
+
+/* Juego 2 · Encuentra las parejas */
+.memgrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  max-width: 880px;
+  margin: 0 auto;
+}
+.mem {
+  position: relative;
+  min-height: 118px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: var(--g2);
+  font: inherit;
+  font-weight: 700;
+  color: var(--on);
+  cursor: pointer;
+  font-size: 3rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.mem__back small {
+  display: block;
+  font-size: 0.9rem;
+}
+.mem__front {
+  display: none;
+  font-size: 3.2rem;
+}
+.mem.is-open,
+.mem.is-found {
+  background: var(--card);
+}
+.mem.is-open {
+  border: 5px solid var(--g2);
+}
+.mem.is-found {
+  background: var(--ok);
+  border-color: var(--line);
+}
+.mem.is-open .mem__back,
+.mem.is-found .mem__back {
+  display: none;
+}
+.mem.is-open .mem__front,
+.mem.is-found .mem__front {
+  display: block;
+}
+
+/* Juego 3 · Clasifica los objetos */
+.dests {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.dest {
+  background: var(--g3);
+  color: var(--on);
+  border: 2px dashed var(--line);
+  border-radius: 18px;
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 14px;
+  min-height: 92px;
+}
+.dest strong {
+  font-size: 1.25rem;
+}
+.dest__e {
+  font-size: 2.2rem;
+}
+.dest.is-ready {
+  border-style: solid;
+  border-width: 4px;
+}
+.dest__in {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.dest__in span {
+  background: var(--ok);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.h-sm {
+  font-size: 1.2rem;
+  margin: 0.4rem 0;
+}
+.items {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.item {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  min-height: 64px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+}
+.item span {
+  font-size: 1.8rem;
+}
+.item.is-sel {
+  background: var(--g3);
+  border-width: 4px;
+}
+.item.is-gone {
+  display: none;
+}
+
+/* Juego 4 · Completa la secuencia */
+.seq {
+  border-left: 8px solid var(--g4);
+  margin-bottom: 12px;
+}
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+.tile {
+  width: 68px;
+  height: 68px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--g1);
+  text-shadow: 0 0 0 var(--text);
+}
+.tile small {
+  font-size: 1rem;
+}
+.tile--q {
+  border-style: dashed;
+  color: var(--muted);
+  font-size: 2.2rem;
+}
+.arrow {
+  color: var(--muted);
+  font-size: 1.2rem;
+}
+.optrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.optrow .opt.tile {
+  width: 84px;
+  height: 84px;
+  min-height: 84px;
+  padding: 0;
+  position: relative;
+  color: var(--g1);
+}
+.abc {
+  position: absolute;
+  bottom: -26px;
+  color: var(--text);
+  font-size: 1rem;
+}
+.optrow {
+  padding-bottom: 28px;
+}
+.seq.is-done {
+  background: #f3f8f1;
+}
+
+@media (min-width: 768px) {
+  .g1 {
+    grid-template-columns: 380px 1fr;
+    align-items: start;
+  }
+  .options {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .options .opt {
+    min-height: 300px;
+  }
+  .memgrid .mem {
+    min-height: 200px;
+  }
+  .memgrid.cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .memgrid.cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .dests.cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .dests.cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .dest {
+    min-height: 170px;
+  }
+  .items {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .tile {
+    width: 92px;
+    height: 92px;
+    font-size: 2.4rem;
+  }
+  .optrow .opt.tile {
+    width: 92px;
+    height: 92px;
+    min-height: 92px;
+  }
+}
